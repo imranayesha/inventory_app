@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4 class="mb-3">Make Sale</h4>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label>Select Product</label>
+                <select name="product_id" class="form-control" required>
+                    {% for product in products %}
+                        <option value="{{ product[0] }}">
+                            {{ product[1] }} (Stock: {{ product[4] }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>Quantity</label>
+                <input type="number" name="quantity" class="form-control" required>
+            </div>
+
+            <button class="btn btn-success">Complete Sale</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

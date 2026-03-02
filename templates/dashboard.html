@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h4 class="mb-4">Business Dashboard</h4>
+
+<div class="row g-3">
+
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Total Products</h6>
+                <h3>{{ total_products }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-warning shadow-sm">
+            <div class="card-body">
+                <h6>Total Stock</h6>
+                <h3>{{ total_stock }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6>Total Revenue</h6>
+                <h3>₹ {{ total_revenue }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-dark shadow-sm">
+            <div class="card-body">
+                <h6>Total Profit</h6>
+                <h3>₹ {{ total_profit }}</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-3">
+        <div class="card text-white bg-primary shadow-sm">
+            <div class="card-body">
+                <h6>Today's Sales</h6>
+                <h4>₹ {{ today_sales }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success shadow-sm">
+            <div class="card-body">
+                <h6>Today's Profit</h6>
+                <h4>₹ {{ today_profit }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-danger shadow-sm">
+            <div class="card-body">
+                <h6>Today's Expenses</h6>
+                <h4>₹ {{ today_expenses }}</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-dark shadow-sm">
+            <div class="card-body">
+                <h6>Today's Net</h6>
+                <h4>₹ {{ today_net }}</h4>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4 shadow-sm">
+    <div class="card-header bg-danger text-white">
+        Low Stock Warning
+    </div>
+
+    <div class="card-body">
+
+        {% if low_stock_products %}
+
+        <ul class="list-group">
+            {% for item in low_stock_products %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ item[0] }}</span>
+                <span class="text-danger">Stock: {{ item[1] }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        {% else %}
+        <p class="text-success">All stocks are healthy ✅</p>
+        {% endif %}
+
+    </div>
+</div>
+
+
+{% endblock %}

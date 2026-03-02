@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<form method="GET" action="/products/search" class="mb-3">
+
+    <div class="input-group">
+        <input type="text"
+               name="q"
+               class="form-control"
+               placeholder="Search product...">
+
+        <button class="btn btn-primary">
+            Search
+        </button>
+    </div>
+
+</form>
+
+<div class="d-flex justify-content-between mb-3">
+    <h4>Products</h4>
+    <a href="/add_product" class="btn btn-success">+ Add Product</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Purchase</th>
+                    <th>Selling</th>
+                    <th>Stock</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>{{ product[0] }}</td>
+                    <td>{{ product[1] }}</td>
+                    <td>{{ product[2] }}</td>
+                    <td>{{ product[3] }}</td>
+                    <td>{{ product[4] }}</td>
+                    <td>
+                        <a href="/edit_product/{{ product[0] }}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="/delete_product/{{ product[0] }}" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
